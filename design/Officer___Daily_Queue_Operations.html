@@ -1,0 +1,389 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Officer Portal — Daily Queue Operations | FarmEase</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8ebb3febd3cb2d95===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#932C07',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#B4431F',
+        'on-primary-container': '#FFE2DA',
+        'secondary': '#895100',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FDA63D',
+        'on-secondary-container': '#3B2000',
+        'tertiary': '#005580',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#D7EBFF',
+        'on-tertiary-container': '#003350',
+        'success': '#1B6B3A',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FCF9F4',
+        'on-background': '#1C1C19',
+        'surface': '#FCF9F4',
+        'surface-dim': '#DCDAD5',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F6F3EE',
+        'surface-container': '#F0EDE9',
+        'surface-container-high': '#EBE8E3',
+        'on-surface': '#1C1C19',
+        'surface-variant': '#FCDBD2',
+        'on-surface-variant': '#58423B',
+        'outline': '#8B716A',
+        'outline-variant': '#DFC0B7',
+        'inverse-surface': '#31302D',
+        'inverse-on-surface': '#F3F0EB',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Public Sans"', 'sans-serif'],
+        'body': ['"Public Sans"', 'sans-serif'],
+        'label': ['"Public Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Public+Sans:wght@400;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Top Navigation Shell -->
+  <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-20">
+    <div class="max-w-5xl mx-auto px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="#officer-queue" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-primary text-on-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">agriculture</span>
+          </span>
+          <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">FarmEase</span>
+        </a>
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+          Officer • Lasalgaon Main
+        </span>
+      </div>
+
+      <nav aria-label="Officer navigation" class="flex flex-wrap items-center gap-gutter-sm">
+        <a href="#daily-queue" aria-current="page" class="inline-flex items-center min-h-[44px] px-gutter-md rounded bg-surface-variant text-on-surface font-label text-label-lg">
+          <span data-design-text-token="label-lg">Daily Queue</span>
+        </a>
+        <a href="#daily-history" class="inline-flex items-center min-h-[44px] px-gutter-md rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Daily History</span>
+        </a>
+        <button type="button" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg">Sign out</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+
+    <!-- Page Header & Refresh -->
+    <section class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+          Daily queue operations
+        </h1>
+        <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">
+          Lasalgaon Main Centre • 03 Dec 2026 • Officer: Suresh Kulkarni
+        </p>
+      </div>
+
+      <!-- COMPONENT: button-secondary -->
+      <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-md py-gutter-sm rounded bg-surface-container-lowest border border-outline-variant text-primary font-label text-label-lg hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+        <span data-design-text-token="label-lg">Refresh queue</span>
+      </button>
+    </section>
+
+    <!-- Summary Counts -->
+    <section aria-label="Queue summary" class="grid grid-cols-2 md:grid-cols-4 gap-gutter-md">
+      <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Waiting</span>
+        <span class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">8</span>
+      </article>
+      <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Called</span>
+        <span class="font-headline text-headline-lg text-warning tabular-nums" data-design-text-token="headline-lg">1</span>
+      </article>
+      <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">In Progress</span>
+        <span class="font-headline text-headline-lg text-tertiary tabular-nums" data-design-text-token="headline-lg">1</span>
+      </article>
+      <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Completed Today</span>
+        <span class="font-headline text-headline-lg text-success tabular-nums" data-design-text-token="headline-lg">24</span>
+      </article>
+    </section>
+
+    <!-- Active Service Spotlight (FR-QUE-03 / FR-QUE-05) -->
+    <section aria-labelledby="active-service-heading" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch">
+      <!-- Currently In Progress -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+        <div class="flex flex-col gap-gutter-xs">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-tertiary tabular-nums" data-design-text-token="mono-sm">NSK-0312-012</span>
+            <!-- COMPONENT: badge-status-progress -->
+            <span data-component-id="badge-status-progress" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">scale</span>
+              <span data-design-text-token="label-sm">In Progress</span>
+            </span>
+          </header>
+          <h2 id="active-service-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">
+            Rahul Patil
+          </h2>
+          <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">
+            09:00 AM – 11:00 AM IST • Started at 10:08 AM IST
+          </p>
+        </div>
+        <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-end">
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment_turned_in</span>
+            <span data-design-text-token="label-lg">Record procurement</span>
+          </button>
+        </footer>
+      </article>
+
+      <!-- Currently Called -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+        <div class="flex flex-col gap-gutter-xs">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-warning tabular-nums" data-design-text-token="mono-sm">NSK-0312-013</span>
+            <!-- COMPONENT: badge-status-warning -->
+            <span data-component-id="badge-status-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">campaign</span>
+              <span data-design-text-token="label-sm">Called</span>
+            </span>
+          </header>
+          <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">
+            Vikram Shinde
+          </h3>
+          <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">
+            09:00 AM – 11:00 AM IST • Called at 10:12 AM IST
+          </p>
+        </div>
+        <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-end gap-gutter-sm flex-wrap">
+          <!-- COMPONENT: button-destructive -->
+          <button data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" type="button" class="inline-flex items-center justify-center min-h-[44px] px-gutter-md py-gutter-sm rounded bg-error-container text-on-error-container border border-error font-label text-label-lg hover:bg-error hover:text-on-error transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Skip entry</span>
+          </button>
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Start procurement</span>
+          </button>
+        </footer>
+      </article>
+    </section>
+
+    <!-- Waiting Queue Table (FR-QUE-01 / FR-QUE-02 / FR-QUE-04) -->
+    <section aria-labelledby="waiting-queue-heading" class="flex flex-col gap-gutter-md">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+        <h2 id="waiting-queue-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+          Waiting queue entries
+        </h2>
+        <span class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">
+          Showing 3 of 8 waiting entries • Version-guarded transitions
+        </span>
+      </div>
+
+      <!-- COMPONENT: table-interactive -->
+      <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-surface-container-low border-b border-outline-variant">
+            <tr>
+              <th scope="col" aria-sort="ascending" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant">
+                <span data-design-text-token="label-sm">Token</span>
+              </th>
+              <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant">
+                <span data-design-text-token="label-sm">Farmer</span>
+              </th>
+              <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant">
+                <span data-design-text-token="label-sm">Slot Window</span>
+              </th>
+              <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant">
+                <span data-design-text-token="label-sm">State</span>
+              </th>
+              <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant text-right">
+                <span data-design-text-token="label-sm">Actions</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline-variant">
+            <tr class="hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+              <td class="px-gutter-md py-gutter-md font-mono text-mono-sm text-on-surface tabular-nums">
+                <span data-design-text-token="mono-sm">NSK-0312-014</span>
+              </td>
+              <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface">
+                <span data-design-text-token="body-md">Ashabai Deshmukh</span>
+              </td>
+              <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface-variant tabular-nums">
+                <span data-design-text-token="body-md">09:00 AM – 11:00 AM IST</span>
+              </td>
+              <td class="px-gutter-md py-gutter-md">
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>
+                  <span data-design-text-token="label-sm">Waiting</span>
+                </span>
+              </td>
+              <td class="px-gutter-md py-gutter-md text-right">
+                <div class="inline-flex items-center gap-gutter-sm">
+                  <button type="button" class="inline-flex items-center justify-center min-h-[40px] px-gutter-md py-gutter-xs rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-sm hover:bg-surface-container-low">
+                    <span data-design-text-token="label-sm">Skip</span>
+                  </button>
+                  <button type="button" class="inline-flex items-center justify-center gap-gutter-xs min-h-[40px] px-gutter-md py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm hover:bg-primary-container">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">campaign</span>
+                    <span data-design-text-token="label-sm">Call farmer</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+
+            <tr class="hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+              <td class="px-gutter-md py-gutter-md font-mono text-mono-sm text-on-surface tabular-nums">
+                <span data-design-text-token="mono-sm">NSK-0312-015</span>
+              </td>
+              <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface">
+                <span data-design-text-token="body-md">Ganesh More</span>
+              </td>
+              <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface-variant tabular-nums">
+                <span data-design-text-token="body-md">11:30 AM – 01:30 PM IST</span>
+              </td>
+              <td class="px-gutter-md py-gutter-md">
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>
+                  <span data-design-text-token="label-sm">Waiting</span>
+                </span>
+              </td>
+              <td class="px-gutter-md py-gutter-md text-right">
+                <div class="inline-flex items-center gap-gutter-sm">
+                  <button type="button" class="inline-flex items-center justify-center min-h-[40px] px-gutter-md py-gutter-xs rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-sm hover:bg-surface-container-low">
+                    <span data-design-text-token="label-sm">Skip</span>
+                  </button>
+                  <button type="button" class="inline-flex items-center justify-center gap-gutter-xs min-h-[40px] px-gutter-md py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm hover:bg-primary-container">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">campaign</span>
+                    <span data-design-text-token="label-sm">Call farmer</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+
+            <tr class="hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+              <td class="px-gutter-md py-gutter-md font-mono text-mono-sm text-on-surface tabular-nums">
+                <span data-design-text-token="mono-sm">NSK-0312-016</span>
+              </td>
+              <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface">
+                <span data-design-text-token="body-md">Kavita Pawar</span>
+              </td>
+              <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface-variant tabular-nums">
+                <span data-design-text-token="body-md">11:30 AM – 01:30 PM IST</span>
+              </td>
+              <td class="px-gutter-md py-gutter-md">
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>
+                  <span data-design-text-token="label-sm">Waiting</span>
+                </span>
+              </td>
+              <td class="px-gutter-md py-gutter-md text-right">
+                <div class="inline-flex items-center gap-gutter-sm">
+                  <button type="button" class="inline-flex items-center justify-center min-h-[40px] px-gutter-md py-gutter-xs rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-sm hover:bg-surface-container-low">
+                    <span data-design-text-token="label-sm">Skip</span>
+                  </button>
+                  <button type="button" class="inline-flex items-center justify-center gap-gutter-xs min-h-[40px] px-gutter-md py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm hover:bg-primary-container">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">campaign</span>
+                    <span data-design-text-token="label-sm">Call farmer</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Operational Footer -->
+  <footer class="bg-surface-container-low border-t border-outline-variant mt-auto">
+    <div class="max-w-5xl mx-auto px-gutter-lg py-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+      <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+        Skip actions require an approved reason. Completed entries automatically create a Pending payment record.
+      </p>
+      <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">
+        Last synced: 10:15 AM IST
+      </span>
+    </div>
+  </footer>
+
+
+
+</body></html>

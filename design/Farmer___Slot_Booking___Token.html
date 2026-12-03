@@ -1,0 +1,378 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmer Portal — Slot Booking &amp; Token | FarmEase</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8ebb3febd3cb2d95===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#932C07',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#B4431F',
+        'on-primary-container': '#FFE2DA',
+        'secondary': '#895100',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FDA63D',
+        'on-secondary-container': '#3B2000',
+        'tertiary': '#005580',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#D7EBFF',
+        'on-tertiary-container': '#003350',
+        'success': '#1B6B3A',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FCF9F4',
+        'on-background': '#1C1C19',
+        'surface': '#FCF9F4',
+        'surface-dim': '#DCDAD5',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F6F3EE',
+        'surface-container': '#F0EDE9',
+        'surface-container-high': '#EBE8E3',
+        'on-surface': '#1C1C19',
+        'surface-variant': '#FCDBD2',
+        'on-surface-variant': '#58423B',
+        'outline': '#8B716A',
+        'outline-variant': '#DFC0B7',
+        'inverse-surface': '#31302D',
+        'inverse-on-surface': '#F3F0EB',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Public Sans"', 'sans-serif'],
+        'body': ['"Public Sans"', 'sans-serif'],
+        'label': ['"Public Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Public+Sans:wght@400;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Top Navigation Shell -->
+  <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-20">
+    <div class="max-w-5xl mx-auto px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="#farmer-home" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-primary text-on-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">agriculture</span>
+          </span>
+          <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">FarmEase</span>
+        </a>
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+          Farmer Portal
+        </span>
+      </div>
+
+      <nav aria-label="Farmer navigation" class="flex flex-wrap items-center gap-gutter-sm">
+        <a href="#book-visit" aria-current="page" class="inline-flex items-center min-h-[44px] px-gutter-md rounded bg-surface-variant text-on-surface font-label text-label-lg">
+          <span data-design-text-token="label-lg">Book Visit</span>
+        </a>
+        <a href="#my-bookings" class="inline-flex items-center min-h-[44px] px-gutter-md rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">My Bookings</span>
+        </a>
+        <button type="button" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-sm hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">translate</span>
+          <span data-design-text-token="label-sm">EN / मराठी</span>
+        </button>
+        <button type="button" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg">Sign out</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+
+    <!-- Page Header -->
+    <section class="flex flex-col gap-gutter-xs">
+      <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+        Book a procurement visit
+      </h1>
+      <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+        Welcome, Ashabai Deshmukh. Select a Nashik centre and an open time window to receive your visit token.
+      </p>
+    </section>
+
+    <!-- Active Confirmed Token Card (FR-BKG-06 / FR-TRK-02 / FR-TRK-04) -->
+    <section aria-labelledby="active-token-heading">
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm flex-wrap">
+              <h2 id="active-token-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">
+                Your upcoming visit token
+              </h2>
+              <!-- COMPONENT: badge-status-waiting -->
+              <span data-component-id="badge-status-waiting" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-sm">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>
+                <span data-design-text-token="label-sm">Waiting</span>
+              </span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">
+              Lasalgaon Main Centre • 03 Dec 2026, 09:00 AM – 11:00 AM IST • Gate A
+            </p>
+          </div>
+
+          <div class="flex items-center gap-gutter-md bg-surface-container-low border border-outline-variant rounded px-gutter-md py-gutter-sm">
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Queue Token</span>
+              <span class="font-mono text-mono-lg text-primary tabular-nums" data-design-text-token="mono-lg">NSK-0312-014</span>
+            </div>
+          </div>
+        </div>
+
+        <footer class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pt-gutter-md border-t border-outline-variant">
+          <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">
+            Last refreshed: 03 Dec 2026, 10:14 AM IST • Payment tracking starts after completion
+          </p>
+          <div class="flex items-center gap-gutter-sm flex-wrap">
+            <!-- COMPONENT: button-secondary -->
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-md py-gutter-sm rounded bg-surface-container-lowest border border-outline-variant text-primary font-label text-label-lg hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+              <span data-design-text-token="label-lg">Refresh status</span>
+            </button>
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-md py-gutter-sm rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">event_repeat</span>
+              <span data-design-text-token="label-lg">Postpone visit</span>
+            </button>
+          </div>
+        </footer>
+      </article>
+    </section>
+
+    <!-- Step 1: Select Procurement Centre (FR-BKG-01) -->
+    <section aria-labelledby="select-centre-heading" class="flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <h2 id="select-centre-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+          1. Choose procurement centre
+        </h2>
+        <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+          3 active centres in Nashik
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+        <!-- Selected Centre -->
+        <!-- COMPONENT: card-interactive-2 -->
+        <div role="button" tabindex="0" aria-pressed="true" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-low border-2 border-primary rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary h-full">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <h3 class="font-title text-title-md text-primary" data-design-text-token="title-md">Lasalgaon Main Centre</h3>
+            <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">check_circle</span>
+          </header>
+          <div class="flex flex-col gap-gutter-xs">
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              Niphad Taluka • Onion &amp; Maize
+            </p>
+            <p class="font-label text-label-sm text-success tabular-nums" data-design-text-token="label-sm">
+              20 open slots today
+            </p>
+          </div>
+        </div>
+
+        <!-- Unselected Centre 2 -->
+        <!-- COMPONENT: card-interactive -->
+        <a href="#centre-pimpalgaon" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm hover:border-primary hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change h-full">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Pimpalgaon Baswant Yard</h3>
+            <span class="material-symbols-outlined text-on-surface-variant text-[20px]" aria-hidden="true">arrow_forward</span>
+          </header>
+          <div class="flex flex-col gap-gutter-xs">
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              NH-3 Highway • Onion &amp; Tomato
+            </p>
+            <p class="font-label text-label-sm text-success tabular-nums" data-design-text-token="label-sm">
+              14 open slots today
+            </p>
+          </div>
+        </a>
+
+        <!-- Unselected Centre 3 -->
+        <a href="#centre-yeola" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm hover:border-primary hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change h-full">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Yeola Mandi Centre</h3>
+            <span class="material-symbols-outlined text-on-surface-variant text-[20px]" aria-hidden="true">arrow_forward</span>
+          </header>
+          <div class="flex flex-col gap-gutter-xs">
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              Yeola East • Soybean &amp; Onion
+            </p>
+            <p class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">
+              8 open slots today
+            </p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Step 2: Choose Date & Available Slots (FR-BKG-02 / FR-BKG-03) -->
+    <section aria-labelledby="select-slot-heading" class="flex flex-col gap-gutter-md">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+        <h2 id="select-slot-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+          2. Select date &amp; time slot
+        </h2>
+
+        <!-- Date Selector Pills -->
+        <div role="tablist" aria-label="Available dates" class="flex items-center gap-gutter-sm flex-wrap">
+          <button type="button" role="tab" aria-selected="true" class="min-h-[44px] px-gutter-md py-gutter-xs rounded bg-primary text-on-primary font-label text-label-lg tabular-nums">
+            <span data-design-text-token="label-lg">03 Dec (Today)</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" class="min-h-[44px] px-gutter-md py-gutter-xs rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-container-low tabular-nums">
+            <span data-design-text-token="label-lg">04 Dec (Thu)</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" class="min-h-[44px] px-gutter-md py-gutter-xs rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-container-low tabular-nums">
+            <span data-design-text-token="label-lg">05 Dec (Fri)</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+        <!-- Slot 1: Full (Disabled) -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex flex-col gap-gutter-xs">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">09:00 AM – 11:00 AM</h3>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">
+                Full
+              </span>
+            </header>
+            <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">
+              Weighbridge 1 • 30 / 30 visits booked
+            </p>
+          </div>
+          <footer class="pt-gutter-sm border-t border-outline-variant">
+            <!-- COMPONENT: button-primary-disabled -->
+            <button data-component-id="button-primary-disabled" data-component-type="button" data-component-variant="primary" type="button" disabled class="w-full inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-surface-container-high text-on-surface-variant font-label text-label-lg cursor-not-allowed">
+              <span data-design-text-token="label-lg">Slot full</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Slot 2: Open -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex flex-col gap-gutter-xs">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">11:30 AM – 01:30 PM</h3>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+                14 open
+              </span>
+            </header>
+            <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">
+              Weighbridge 2 • 16 / 30 visits booked
+            </p>
+          </div>
+          <footer class="pt-gutter-sm border-t border-outline-variant">
+            <!-- COMPONENT: button-primary -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Reserve this slot</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Slot 3: Open -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex flex-col gap-gutter-xs">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">02:30 PM – 04:30 PM</h3>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+                6 open
+              </span>
+            </header>
+            <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">
+              Weighbridge 2 • 24 / 30 visits booked
+            </p>
+          </div>
+          <footer class="pt-gutter-sm border-t border-outline-variant">
+            <!-- COMPONENT: button-primary -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Reserve this slot</span>
+            </button>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Support Footer (FR-SYS-05) -->
+  <footer class="bg-surface-container-low border-t border-outline-variant mt-auto">
+    <div class="max-w-5xl mx-auto px-gutter-lg py-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+      <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+        One active booking per farmer per centre/date. Need help? Call Lasalgaon Desk: +91 2550 266 104
+      </p>
+      <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+        IST (Asia/Kolkata)
+      </span>
+    </div>
+  </footer>
+
+
+
+</body></html>

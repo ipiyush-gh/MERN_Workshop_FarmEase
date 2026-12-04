@@ -17,7 +17,7 @@ async function startServer() {
   const app = createApp();
   const stopWorker = env.runEmbeddedWorker ? startOutboxPoller() : null;
 
-  const server = app.listen(env.port, () => {
+  const server = app.listen(env.port, '0.0.0.0', () => {
     logger.info('FarmEase API server listening', {
       port: env.port,
       env: env.nodeEnv,

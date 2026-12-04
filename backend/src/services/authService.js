@@ -472,7 +472,7 @@ export const authService = {
     });
   },
 
-  async provisionStaff({ name, email, phone, password, role, tenantId, centreId, actorId, requestId }) {
+  async provisionStaff({ name, email, phone, password, role, tenantId, centreId, village, actorId, requestId }) {
     const org = await platformRepository.findOrganizationById(tenantId);
     if (!org || org.status !== 'active') {
       throw AppError.notFound(`Active organization '${tenantId}' not found.`);
@@ -494,9 +494,11 @@ export const authService = {
     const passwordHash = await hashPassword(password);
     const userId = generateId(role);
     const tenantLabel =
-      role === ROLES.OFFICER
-        ? `Officer • ${centre.name.replace(' Centre', '').replace(' Main', ' Main')}`
-        : `Tenant Admin • ${org.name}`;
+      role === ROLES.FARMER
+        ? `${org.name} Farmer`
+        : role === ROLES.OFFICER
+          ? `Officer • ${centre.name.replace(' Centre', '').replace(' Main', ' Main')}`
+          : `Tenant Admin • ${org.name}`;
 
     const createdUser = await runInTransaction(async (tx) => {
       const user = await platformRepository.createUser(
@@ -506,6 +508,7 @@ export const authService = {
           name,
           email,
           phone,
+          ...(role === ROLES.FARMER ? { village: village || 'Nashik District' } : {}),
           passwordHash,
           role,
           verified: true,
@@ -551,7 +554,7 @@ export const authService = {
           actorName: actorId,
           actorRole: 'system',
           centreId: centre?.id,
-          action: `Staff account provisioned (${role})`,
+          action: `Account provisioned (${role})`,
           category: AUDIT_CATEGORIES.AUTH,
           targetId: user.id,
           newState: `Active ${role}`,

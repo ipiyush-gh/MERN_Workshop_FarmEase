@@ -59,7 +59,7 @@ export function hashOtpCode(email, code) {
     .digest('hex');
 }
 
-const otpDeliveryKey = crypto.createHmac('sha256', env.otpHmacSecret)
+const otpDeliveryKey = crypto.createHmac('sha256', env.otpHmacSecret || '')
   .update('farmease-otp-outbox-encryption-v1').digest();
 
 export function encryptOtpForDelivery(code, recipient) {

@@ -6,7 +6,7 @@
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
-    "dev": "node --watch src/server.js",
+    "dev": "nodemon src/server.js",
     "worker": "node src/jobs/runWorker.js",
     "seed": "node src/scripts/seed.js",
     "test": "node --test tests/unit/*.test.js tests/integration/*.test.js",

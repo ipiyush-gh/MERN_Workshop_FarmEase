@@ -111,7 +111,7 @@ export function SignInView() {
             Nashik FPO procurement portal
           </h1>
           <p className="font-body text-body-lg text-on-surface-variant max-w-prose">
-            Sign in with a role-scoped account or register as a verified farmer via email OTP.
+            Sign in with an administrator-provisioned, role-scoped account.
           </p>
         </section>
 
@@ -151,7 +151,7 @@ export function SignInView() {
             </div>
           </section>
 
-          {/* Right 2 cols: Sign In / Farmer OTP Registration */}
+          {/* Right 2 cols: administrator-provisioned account sign-in */}
           <section className="lg:col-span-2 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
             {!otpChallenge ? (
               <>
@@ -170,7 +170,7 @@ export function SignInView() {
                   >
                     Sign in
                   </button>
-                  <button
+                  {false && <button
                     type="button"
                     onClick={() => {
                       setMode('register');
@@ -183,7 +183,7 @@ export function SignInView() {
                     }`}
                   >
                     Register farmer
-                  </button>
+                  </button>}
                 </div>
 
                 {errorMsg && (
@@ -211,7 +211,7 @@ export function SignInView() {
                       />
                     </div>
                     <p className="font-label text-label-sm text-on-surface-variant">
-                      Staff roles (Officer and Tenant Admin) are provisioned through operations onboarding.
+                      All farmer, officer, and tenant-admin accounts are created by a FarmEase administrator.
                     </p>
                     <button
                       type="submit"

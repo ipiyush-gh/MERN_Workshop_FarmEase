@@ -4,7 +4,6 @@ import { UserModel } from '../models/User.js';
 import { MembershipModel } from '../models/Membership.js';
 import { StaffAssignmentModel } from '../models/StaffAssignment.js';
 import { SessionModel } from '../models/Session.js';
-import { OtpChallengeModel } from '../models/OtpChallenge.js';
 import { memoryDb } from './memoryStore.js';
 import { sessionOpts } from './txManager.js';
 
@@ -213,77 +212,4 @@ export const platformRepository = {
     );
   },
 
-  async invalidateActiveOtpsForEmail(email, tx) {
-    const normalized = email.trim().toLowerCase();
-    if (isMemory()) {
-      for (const c of memoryDb.collections.otp_challenges) {
-        if (c.email === normalized && c.status === 'active') {
-          c.status = 'invalidated';
-        }
-      }
-      return;
-    }
-    await OtpChallengeModel.updateMany(
-      { email: normalized, status: 'active' },
-      { $set: { status: 'invalidated' } },
-      sessionOpts(tx)
-    );
-  },
-
-  async createOtpChallenge(challengeData, tx) {
-    if (isMemory()) {
-      const record = { ...challengeData, createdAt: new Date(), updatedAt: new Date() };
-      memoryDb.collections.otp_challenges.push(record);
-      return record;
-    }
-    const [created] = await OtpChallengeModel.create([challengeData], sessionOpts(tx));
-    return created.toObject();
-  },
-
-  async findLatestActiveOtpByEmail(email) {
-    const normalized = email.trim().toLowerCase();
-    if (isMemory()) {
-      const matches = memoryDb.collections.otp_challenges.filter(
-        (c) => c.email === normalized && c.status === 'active'
-      );
-      return matches.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))[0] || null;
-    }
-    return OtpChallengeModel.findOne({ email: normalized, status: 'active' })
-      .sort({ createdAt: -1 })
-      .lean();
-  },
-
-  async decrementOtpAttempts(id, tx) {
-    if (isMemory()) {
-      const c = memoryDb.collections.otp_challenges.find((item) => item.id === id);
-      if (!c || c.status !== 'active' || c.attemptsRemaining <= 0) return null;
-      c.attemptsRemaining = Math.max(0, c.attemptsRemaining - 1);
-      return { ...c };
-    }
-    return OtpChallengeModel.findOneAndUpdate(
-      { id, status: 'active', attemptsRemaining: { $gt: 0 } },
-      { $inc: { attemptsRemaining: -1 } },
-      { new: true, ...sessionOpts(tx) }
-    ).lean();
-  },
-
-  async markOtpStatus(id, status, tx) {
-    if (isMemory()) {
-      const c = memoryDb.collections.otp_challenges.find((item) => item.id === id);
-      if (!c || c.status !== 'active') return null;
-      if (status === 'consumed' && (c.attemptsRemaining <= 0 || c.expiresAt <= new Date())) return null;
-      c.status = status;
-      return c;
-    }
-    const filter = { id, status: 'active' };
-    if (status === 'consumed') {
-      filter.attemptsRemaining = { $gt: 0 };
-      filter.expiresAt = { $gt: new Date() };
-    }
-    return OtpChallengeModel.findOneAndUpdate(
-      filter,
-      { $set: { status } },
-      { new: true, ...sessionOpts(tx) }
-    ).lean();
-  },
 };

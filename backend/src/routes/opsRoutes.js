@@ -10,7 +10,7 @@ const router = Router();
 
 router.use(requireOpsSecret);
 
-router.post('/staff', validateRequest(validateProvisionStaff), authController.provisionStaff);
+router.post('/users', validateRequest(validateProvisionStaff), authController.provisionStaff);
 router.post('/slots', validateRequest(validateUpsertSlot), centreController.upsertSlot);
 
 export default router;

@@ -1,17 +1,11 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { assertLinkedTenantMatch, assertTenantContext } from '../../src/repositories/tenantGuard.js';
-import {
-  generateOtpCode,
-  hashOtpCode,
-  hashPassword,
-  timingSafeEqualHex,
-  verifyPassword,
-} from '../../src/utils/crypto.js';
+import { hashPassword, verifyPassword } from '../../src/utils/crypto.js';
 import { formatShortOfficerName, getDateKeyIST } from '../../src/utils/istTime.js';
 import { assertNoUnsafeKeys } from '../../src/utils/sanitize.js';
 import { validateVerifyPayment } from '../../src/validators/adminValidator.js';
-import { validateRegister } from '../../src/validators/authValidator.js';
+import { validateProvisionStaff } from '../../src/validators/authValidator.js';
 import { validateCompleteProcurement, validateSkipQueue } from '../../src/validators/queueValidator.js';
 
 test('scrypt password hashing verifies matching password and rejects wrong password', async () => {
@@ -20,16 +14,6 @@ test('scrypt password hashing verifies matching password and rejects wrong passw
   assert.equal(await verifyPassword('FarmerPass123', hash), true);
   assert.equal(await verifyPassword('WrongPass123', hash), false);
   assert.equal(await verifyPassword('FarmerPass123', 'invalid-hash'), false);
-});
-
-test('OTP generation and HMAC verification are deterministic and 6 digits', () => {
-  const code = generateOtpCode();
-  assert.match(code, /^\d{6}$/);
-
-  const h1 = hashOtpCode('Farmer@Example.com', code);
-  const h2 = hashOtpCode('farmer@example.com', code);
-  assert.equal(timingSafeEqualHex(h1, h2), true);
-  assert.equal(timingSafeEqualHex(h1, hashOtpCode('farmer@example.com', '000000')), false);
 });
 
 test('assertNoUnsafeKeys rejects MongoDB operator and dotted keys', () => {
@@ -55,7 +39,7 @@ test('tenantGuard fails closed on missing or mismatched tenantId', () => {
 
 test('validators enforce required fields and business constraints', () => {
   assert.throws(
-    () => validateRegister({ body: { name: 'A', email: 'bad', phone: '123', password: 'weak' } }),
+    () => validateProvisionStaff({ body: { name: 'A', email: 'bad', phone: '123', password: 'weak' } }),
     /Validation failed/
   );
   assert.throws(

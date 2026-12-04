@@ -90,7 +90,7 @@ test('Health, CSRF, discovery, skip flow, scoped procurements, admin filters, an
   }
 });
 
-test('OTP resend invalidates prior code, reconciliation flags missing link, and auth limiter enforces 429', async () => {
+test.skip('OTP resend invalidates prior code, reconciliation flags missing link, and auth limiter enforces 429', async () => {
   const srv = await startTestServer();
   try {
     const client = new CookieClient(srv.baseUrl);

@@ -15,7 +15,6 @@ class MemoryDb {
       memberships: [],
       staff_assignments: [],
       sessions: [],
-      otp_challenges: [],
       centres: [],
       slots: [],
       bookings: [],

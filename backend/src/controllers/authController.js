@@ -35,31 +35,6 @@ export const authController = {
     return sendSuccess(res, 200, { csrfToken: token });
   }),
 
-  register: asyncHandler(async (req, res) => {
-    const result = await authService.registerFarmer({
-      ...req.validated,
-      requestId: req.requestId,
-    });
-    return sendSuccess(res, 201, result);
-  }),
-
-  resendOtp: asyncHandler(async (req, res) => {
-    const result = await authService.resendFarmerOtp({
-      ...req.validated,
-      requestId: req.requestId,
-    });
-    return sendSuccess(res, 200, result);
-  }),
-
-  verifyOtp: asyncHandler(async (req, res) => {
-    const { user, rawSessionToken, csrfToken } = await authService.verifyFarmerOtp({
-      ...req.validated,
-      requestId: req.requestId,
-    });
-    setSessionCookies(res, rawSessionToken, csrfToken);
-    return sendSuccess(res, 200, { user, csrfToken });
-  }),
-
   login: asyncHandler(async (req, res) => {
     const { user, rawSessionToken, csrfToken } = await authService.login({
       ...req.validated,
